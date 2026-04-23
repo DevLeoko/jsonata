@@ -1,4 +1,10 @@
-# JSONata
+# @ambivio/jsonata
+
+> **Ambivio fork of [jsonata](https://www.npmjs.com/package/jsonata)** — a drop-in replacement that ships an extra bug-fix:
+>
+> - **Fix:** the `?:` (elvis/default) operator returned the wrong value when the LHS contained an array predicate (e.g. `[true][-1] ?: "no"`, `array[1] ?: "no"`) or a negative numeric literal (e.g. `-5 ?: 99`). Upstream PR: [jsonata-js/jsonata#780](https://github.com/jsonata-js/jsonata/pull/780).
+>
+> Once the upstream PR is merged and released, prefer the official `jsonata` package.
 
 JSON query and transformation language
 
@@ -10,14 +16,14 @@ Reference implementation of the [JSONata query and transformation language](http
 
 ## Installation
 
-- `npm install jsonata`
+- `npm install @ambivio/jsonata`
 
 ## Quick start
 
 In Node.js:
 
 ```javascript
-const jsonata = require('jsonata');
+const jsonata = require('@ambivio/jsonata');
 
 const data = {
     example: [

@@ -1,14 +1,20 @@
 {
-  "name": "jsonata",
-  "version": "2.1.0",
-  "description": "JSON query and transformation language",
+  "name": "@ambivio/jsonata",
+  "version": "2.1.0-ambivio.1",
+  "description": "JSON query and transformation language (Ambivio fork of jsonata with the ?: elvis-operator array-predicate fix; see jsonata-js/jsonata#780)",
   "module": "jsonata.js",
   "main": "jsonata.js",
   "typings": "jsonata.d.ts",
-  "homepage": "http://jsonata.org/",
+  "homepage": "https://github.com/DevLeoko/jsonata#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jsonata-js/jsonata.git"
+    "url": "https://github.com/DevLeoko/jsonata.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DevLeoko/jsonata/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "pretest": "npm run lint",
@@ -21,7 +27,7 @@
     "mkdir-dist": "mkdirp ./dist",
     "regenerator": "babel src --out-dir dist --presets=@babel/env",
     "browserify-es5": "regenerator --include-runtime polyfill.js > jsonata-es5.js; browserify dist/jsonata.js --standalone jsonata >> jsonata-es5.js",
-    "prepublishOnly": "npm run browserify && npm run minify && npm run build-es5",
+    "prepublishOnly": "npm run browserify && npm run minify",
     "lint": "eslint src",
     "doc": "jsdoc --configure jsdoc.json .",
     "cover": "nyc _mocha",
